@@ -59,8 +59,8 @@ These change behaviour. The Vue app still has them.
 - An "Unexpected error" page replaces a blank page when a screen fails.
 - Labels for screen readers and keyboard use of trees and tables were added.
 - Toasts do not close with Escape.
-- A `developerMode` key in `ContextPath.properties` has no effect. Use `VITE_DEVELOPER_MODE`; it never skips
-  authentication.
+- A `developerMode` key in `ContextPath.properties` has no effect. Use `VITE_DEVELOPER_MODE`; it skips
+  authentication only on the dev server, for links without a session id.
 - Demo mode, with its start page at `/`, is new. Without demo mode `/` is "not found", as in Vue.
 - The dev proxy forwards `/tabimpl`, the path the app calls. The Vue config forwards `/api`, which it does not call.
 

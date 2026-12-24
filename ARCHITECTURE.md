@@ -38,7 +38,8 @@ pages  →  stores / flow hooks  →  services  →  DataProvider  →  restProv
 
 ## Access check (`src/routes/requireAccess.ts`)
 
-Runs before each of the three screens, in every mode:
+Runs before each of the three screens. Only exception: on the dev server with developer mode on, a link with a user
+and no session id opens the screen after step 1. Builds never skip the check.
 
 1. Runtime configuration loaded, otherwise `/properties-not-found`.
 2. `username` (or `user`), `SESSION_ID` (or `sessionId`), `applicationname` and `customlink` (or `customSetName`)
@@ -74,7 +75,7 @@ Screens and providers load on demand.
 
 ## Security
 
-- Developer mode changes logging only.
+- Developer mode changes logging and, on the dev server only, accepts links with just `?user=`.
 - Passwords, tokens, cookies, session ids, the `ED` parameter, e-mail addresses, and card and phone numbers are masked
   before anything is logged.
 - Uploaded file contents are never logged.

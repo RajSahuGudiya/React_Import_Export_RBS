@@ -28,7 +28,7 @@ const schema = z
     VITE_API_BASE_URL: apiBaseUrl,
   })
   .transform((env) => ({
-    /** Detailed logging and the log-level menu. Never affects authentication. */
+    /** Detailed logging and the log-level menu; on the dev server also links with only `?user=` (requireAccess.ts). */
     developerMode: env.VITE_DEVELOPER_MODE,
     /** Serve every request from local demo data; the backend is never called. */
     localDemoMode: env.VITE_LOCAL_DEMO_MODE,

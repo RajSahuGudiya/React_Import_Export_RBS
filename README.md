@@ -21,7 +21,15 @@ To use the real servlet:
 3. Open a screen with the parameters the main application passes, for example
    `/import-export?username=…&SESSION_ID=…&applicationname=…&customlink=…`.
 
-The main application marks a session as active by storing its id as a key in `localStorage`. On another origin, such as
+With `VITE_DEVELOPER_MODE=true`, `npm run dev` needs only the user; the session and access checks are skipped:
+
+- http://localhost:3000/import-export?user=first.last
+- http://localhost:3000/export?user=first.last
+- http://localhost:3000/role-based-security?user=first.last
+
+A build (`npm run build`) always needs the full link, whatever the developer mode.
+
+With a full link, the session is checked. The main application marks a session as active by storing its id as a key in `localStorage`. On another origin, such as
 `localhost:3000`, that key is missing and the app shows "Invalid Session". For development, add it in the browser
 console: `localStorage.setItem('<SESSION_ID>', 'active')`. The server still checks the session itself.
 

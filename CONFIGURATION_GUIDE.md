@@ -29,10 +29,12 @@ The two switches accept only `true` or `false`, in any case. Any other text stop
 | `false` | `true` | Demonstration: demo data, no debug logging |
 | `true` | `true` | Demo data with detailed logging |
 
-Authentication and authorization run in all four. In demo mode the demo provider answers the check.
+Authentication and authorization run in all four, except for `?user=` links on the dev server (see below). In demo mode the demo provider answers the check.
 
 ### Developer mode
 
+- On, with `npm run dev`: `/import-export?user=first.last` is enough; without a session id the session and access checks
+  are skipped. A link with a session id is checked as usual. Builds always need the full link.
 - On: all levels are logged. `?html_logger_level=debug` in the URL sets the start level.
 - Off: debug and verbose entries are never written, whatever `loggerLevel` says. Info, warnings and errors remain.
 - Sensitive values are masked in both cases.

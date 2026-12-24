@@ -1,4 +1,5 @@
 import { replace, type LoaderFunctionArgs } from 'react-router';
+import { getAppConfig } from '@/config/appConfig';
 import { isRuntimeConfigLoaded } from '@/config/runtimeConfig';
 import { authLog, navigationLog } from '@/logging';
 import { authenticateUser } from '@/services/authenticationService';
@@ -7,7 +8,11 @@ import { getSessionIdFromParams, isSessionActive, resolveDecodedParams } from '@
 
 /**
  * Loader of every protected screen: configuration, required parameters, active session, then the
- * server's own check. It runs in every mode; developer mode does not skip it.
+ * server's own check.
+ *
+ * Local development only: with developer mode on, the dev server (`npm run dev`) also accepts a link
+ * without a session id, such as `/export?user=first.last`. There is no session to check then.
+ * `import.meta.env.DEV` is false in every build, so a deployed app always runs the full check.
  */
 export async function requireAccess({ request }: LoaderFunctionArgs): Promise<null> {
   const url = new URL(request.url);
@@ -22,6 +27,10 @@ export async function requireAccess({ request }: LoaderFunctionArgs): Promise<nu
     customLink: params?.customSetName || params?.customlink,
   };
   const { username, sessionId, applicationName, customLink } = required;
+  if (import.meta.env.DEV && getAppConfig().developerMode && username && !sessionId) {
+    authLog.warning('ACCESS CHECK SKIPPED (LOCAL DEVELOPER MODE)', { username, to: url.pathname });
+    return null;
+  }
   if (!username || !sessionId || !applicationName || !customLink) {
     const missing = Object.entries(required)
       .filter(([, value]) => !value)
