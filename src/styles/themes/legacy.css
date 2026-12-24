@@ -1,0 +1,103 @@
+/*
+ * LEGACY palette — the colours of the previously shipped release, kept as a fallback.
+ *
+ * Values come from the shipped src/theme/designTokens.js (light / dark) and the old
+ * assets/theme.css + element-plus-theme.css mappings, written onto the same --ui-*
+ * variables as themes/current.css.
+ *
+ * To use it, change ONE line in styles/index.css:
+ *   @import "./themes/current.css" layer(base);   →   @import "./themes/legacy.css" layer(base);
+ * then rebuild. No other file needs to change.
+ *
+ * Layout/structure (panels, empty states, outlined action buttons) is the same in both
+ * palettes; only colours, radii, shadows and the header/tree sizes differ.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces — old: background.primary/secondary/tertiary/elevated, card.background */
+  --ui-canvas: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-surface-muted: #f9fafb;
+  --ui-surface-hover: #f3f4f6;
+  --ui-surface-raised: #ffffff;
+  --ui-line: #e5e7eb;
+  --ui-line-strong: #d1d5db;
+
+  /* Text — old: text.primary/secondary/tertiary/inverse */
+  --ui-text: #111827;
+  --ui-text-muted: #6b7280;
+  --ui-text-subtle: #9ca3af;
+  --ui-text-inverse: #ffffff;
+
+  /* Brand + status — old: primary/success/warning/error 500 + 600 (hover) */
+  --ui-primary: #3b82f6;
+  --ui-primary-hover: #2563eb;
+  --ui-success: #22c55e;
+  --ui-warning: #f59e0b;
+  --ui-danger: #ef4444;
+  /* old Element Plus info colour was mapped to primary */
+  --ui-info: #3b82f6;
+
+  /* old: button.primary.background / backgroundHover */
+  --ui-button-primary: #3b82f6;
+  --ui-button-primary-hover: #2563eb;
+
+  /* old: current tree node / selection used background.tertiary with normal text */
+  --ui-selected: #f3f4f6;
+  --ui-selected-text: var(--ui-text);
+
+  /* Typography (unchanged from the shipped release) */
+  --ui-font-family: Roboto, OracleSans, notoSans, OpenSans, sans-serif;
+  --ui-font-size: 12.5px;
+  --ui-font-size-title: 12.5px;
+  --ui-line-height: 1.25;
+
+  /* Shape + depth — old: el-card radius 4px, control radius radius.md, shadow.sm / shadow.xl */
+  --ui-radius-card: 4px;
+  --ui-radius-control: 0.5rem;
+  --ui-shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --ui-shadow-pop: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* Layout — old: custom.appBarHeight, --app-tree-node-height (desktop) */
+  --ui-header-height: 35px;
+  --ui-tree-row-height: 1.75rem;
+
+  /* Motion — old: transitions.base */
+  --ui-transition: 250ms ease-in-out;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --ui-canvas: #121212;
+  --ui-surface: #1f1f1f;
+  --ui-surface-muted: #1e1e1e;
+  --ui-surface-hover: #2c2c2c;
+  --ui-surface-raised: #1f1f1f;
+  --ui-line: #2c2c2c;
+  --ui-line-strong: #404040;
+
+  --ui-text: #f5f5f5;
+  --ui-text-muted: #d4d4d4;
+  --ui-text-subtle: #a3a3a3;
+  --ui-text-inverse: #121212;
+
+  /* old dark theme: neutral grey accent for Element Plus, blue only on primary buttons */
+  --ui-primary: #525252;
+  --ui-primary-hover: #404040;
+  --ui-success: #22c55e;
+  --ui-warning: #f59e0b;
+  --ui-danger: #ef4444;
+  --ui-info: #525252;
+
+  --ui-button-primary: #3b82f6;
+  --ui-button-primary-hover: #2563eb;
+
+  --ui-selected: #2c2c2c;
+  --ui-selected-text: var(--ui-text);
+
+  /* old dark: cards shadow.md, overlays shadow.2xl */
+  --ui-shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --ui-shadow-pop: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}

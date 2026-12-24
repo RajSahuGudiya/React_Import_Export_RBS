@@ -1,0 +1,102 @@
+/*
+ * Single stylesheet entry for the whole app (imported once from main.tsx).
+ *
+ * Cascade layers, lowest → highest priority:
+ *   theme        Tailwind theme variables
+ *   base         design tokens (themes/*.css) + element resets
+ *   element-plus Element Plus component CSS (vendored copy of the files the UI uses, MIT)
+ *   components   Element Plus theme bridge + app-wide component overrides
+ *   utilities    Tailwind utilities (so a class in a template always wins)
+ *
+ * Tailwind's preflight is intentionally NOT imported: it would fight
+ * Element Plus' own resets. Do not add <style> blocks to views or components —
+ * compose Tailwind utilities with the tokens below, or extend styles/element-plus.css.
+ */
+@layer theme, base, element-plus, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "./vendor/element-plus/base.css" layer(element-plus);
+@import "./vendor/element-plus/el-icon.css" layer(element-plus);
+@import "./vendor/element-plus/el-button.css" layer(element-plus);
+@import "./vendor/element-plus/el-checkbox.css" layer(element-plus);
+@import "./vendor/element-plus/el-dropdown.css" layer(element-plus);
+@import "./vendor/element-plus/el-form.css" layer(element-plus);
+@import "./vendor/element-plus/el-form-item.css" layer(element-plus);
+@import "./vendor/element-plus/el-input.css" layer(element-plus);
+@import "./vendor/element-plus/el-message-box.css" layer(element-plus);
+@import "./vendor/element-plus/el-message.css" layer(element-plus);
+@import "./vendor/element-plus/el-option.css" layer(element-plus);
+@import "./vendor/element-plus/el-overlay.css" layer(element-plus);
+@import "./vendor/element-plus/el-popper.css" layer(element-plus);
+@import "./vendor/element-plus/el-popover.css" layer(element-plus);
+@import "./vendor/element-plus/el-tooltip.css" layer(element-plus);
+@import "./vendor/element-plus/el-progress.css" layer(element-plus);
+@import "./vendor/element-plus/el-scrollbar.css" layer(element-plus);
+@import "./vendor/element-plus/el-select-dropdown.css" layer(element-plus);
+@import "./vendor/element-plus/el-select.css" layer(element-plus);
+@import "./vendor/element-plus/el-skeleton.css" layer(element-plus);
+@import "./vendor/element-plus/el-skeleton-item.css" layer(element-plus);
+@import "./vendor/element-plus/el-table-v2.css" layer(element-plus);
+@import "./vendor/element-plus/el-tag.css" layer(element-plus);
+@import "./vendor/element-plus/el-tree.css" layer(element-plus);
+@import "./vendor/element-plus/el-upload.css" layer(element-plus);
+@import "./vendor/element-plus/el-virtual-list.css" layer(element-plus);
+@import "./vendor/element-plus/el-dialog.css" layer(element-plus);
+@import "./vendor/element-plus/el-drawer.css" layer(element-plus);
+@import "./vendor/element-plus/dark-css-vars.css" layer(element-plus);
+/* Colour palette — import exactly ONE. To restore the previously shipped colours,
+   swap this line for: @import "./themes/legacy.css" layer(base); */
+@import "./themes/current.css" layer(base);
+@import "./base.css" layer(base);
+@import "./element-plus.css" layer(components);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* `dark:` utilities follow the `.dark` class that the theme store puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tailwind theme → design tokens. Only token colours exist, so templates can't
+ * drift into ad-hoc palette values (bg-blue-500 etc. are intentionally absent).
+ */
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-black: #000;
+
+  --color-canvas: var(--ui-canvas);
+  --color-surface: var(--ui-surface);
+  --color-surface-muted: var(--ui-surface-muted);
+  --color-surface-hover: var(--ui-surface-hover);
+  --color-selected: var(--ui-selected);
+  --color-line: var(--ui-line);
+  --color-line-strong: var(--ui-line-strong);
+
+  --color-fg: var(--ui-text);
+  --color-fg-muted: var(--ui-text-muted);
+  --color-fg-subtle: var(--ui-text-subtle);
+  --color-fg-inverse: var(--ui-text-inverse);
+
+  --color-primary: var(--ui-primary);
+  --color-primary-hover: var(--ui-primary-hover);
+  --color-success: var(--ui-success);
+  --color-warning: var(--ui-warning);
+  --color-danger: var(--ui-danger);
+  --color-info: var(--ui-info);
+
+  --font-sans: var(--ui-font-family);
+  --text-ui: var(--ui-font-size);
+  --text-ui--line-height: var(--ui-line-height);
+  --text-title: var(--ui-font-size-title);
+  --text-title--line-height: 1.3;
+  --text-display: 1.375rem;
+  --text-display--line-height: 1.25;
+
+  --radius-card: var(--ui-radius-card);
+  --radius-control: var(--ui-radius-control);
+
+  --shadow-card: var(--ui-shadow-card);
+  --shadow-pop: var(--ui-shadow-pop);
+
+  --spacing-header: var(--ui-header-height);
+  --spacing-tree-row: var(--ui-tree-row-height);
+}
