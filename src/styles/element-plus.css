@@ -294,6 +294,14 @@
   backdrop-filter: blur(2px);
 }
 
+/* The close animation (--el-transition-duration) ends before usePresence unmounts the dialog.
+   Keep its last frame, otherwise the dialog is visible again for a moment. */
+.dialog-fade-leave-active,
+.dialog-fade-leave-active .el-overlay-dialog,
+.fade-in-linear-leave-active .el-overlay-message-box {
+  animation-fill-mode: forwards;
+}
+
 .el-dialog,
 .el-message-box {
   --el-dialog-border-radius: var(--ui-radius-card);
